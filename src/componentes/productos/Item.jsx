@@ -1,4 +1,5 @@
 import { useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { CartContext } from '../../context/CartContext';
 
 export function Item({ producto }) {
@@ -6,13 +7,14 @@ export function Item({ producto }) {
 
   return (
     <div style={estilos.tarjeta}>
-      <img src={producto.imagen} alt={producto.titulo} style={estilos.imagen} />
-      <div style={estilos.contenido}>
-        <h3 style={estilos.titulo}>{producto.titulo}</h3>
-        <p style={estilos.descripcion}>{producto.descripcion}</p>
-        <p style={estilos.precio}>${producto.precio.toLocaleString()}</p>
-        
-        {}
+      <Link to={`/producto/${producto.id}`} style={estilos.enlaceImagen}>
+       <img src={producto.imagen} alt={producto.titulo} style={estilos.imagen} />
+       <div style={estilos.contenido}>
+         <h3 style={estilos.titulo}>{producto.titulo}</h3>
+         <p style={estilos.descripcion}>{producto.descripcion}</p>
+         <p style={estilos.precio}>${producto.precio.toLocaleString()}</p>
+       </div>
+       </Link>
         <button 
           style={estilos.boton} 
           onClick={() => agregarAlCarrito(producto)}
@@ -20,12 +22,12 @@ export function Item({ producto }) {
           AGREGAR AL CARRITO
         </button>
       </div>
-    </div>
   );
 }
 
 const estilos = {
   tarjeta: { border: '1px solid var(--color-borde)', borderRadius: '8px', overflow: 'hidden', width: '280px', backgroundColor: 'white', display: 'flex', flexDirection: 'column' },
+  enlaceTarjeta: { textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', flexGrow: 1 },
   imagen: { width: '100%', height: '200px', objectFit: 'cover' },
   contenido: { padding: '1rem', display: 'flex', flexDirection: 'column', flexGrow: 1 },
   titulo: { fontSize: '1.1rem', margin: '0 0 10px 0', color: 'var(--color-primario)' },

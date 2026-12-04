@@ -1,10 +1,10 @@
-// src/App.jsx
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import { Layout } from './componentes/layout/Layout';
 import { ItemListContainer } from './componentes/productos/ItemListContainer';
 import FormularioContainer from './componentes/formulario/FormularioContainer';
 import { CartProvider, CartContext } from './context/CartContext';
 import { useContext } from 'react';
+import { DetalleProducto } from './componentes/productos/DetalleProducto';
 
 function Inicio() {
   return (
@@ -15,11 +15,8 @@ function Inicio() {
   );
 }
 
-// EL CARRITO SUPER PROFESIONAL
 function Carrito() {
-  // Traemos todas las herramientas que creamos en el contexto
   const { carrito, agregarAlCarrito, restarCantidad, eliminarProducto, vaciarCarrito } = useContext(CartContext);
-
   const precioTotal = carrito.reduce((total, item) => total + (item.precio * item.cantidad), 0);
 
   const finalizarCompra = () => {
@@ -40,24 +37,24 @@ function Carrito() {
         </div>
       ) : (
         <div>
-          {/* Lista de productos */}
+          {/* lista de productos */}
           {carrito.map((producto) => (
             <div key={producto.id} style={{ borderBottom: '1px solid #ccc', margin: '10px 0', padding: '15px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               
-              {/* Info del producto */}
+              {/* información del producto */}
               <div style={{ flex: 2 }}>
                 <h4 style={{ margin: '0 0 5px 0' }}>{producto.titulo}</h4>
                 <p style={{ margin: 0, color: '#666', fontSize: '0.9rem' }}>Precio unitario: ${producto.precio.toLocaleString()}</p>
               </div>
 
-              {/* Controles de cantidad (+ / -) */}
+              {/* controles de cantidad (+ / -) */}
               <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '10px', justifyContent: 'center' }}>
                 <button onClick={() => restarCantidad(producto.id)} style={{ padding: '5px 10px', cursor: 'pointer', border: '1px solid #ccc', backgroundColor: 'white' }}>-</button>
                 <span style={{ fontWeight: 'bold' }}>{producto.cantidad}</span>
                 <button onClick={() => agregarAlCarrito(producto)} style={{ padding: '5px 10px', cursor: 'pointer', border: '1px solid #ccc', backgroundColor: 'white' }}>+</button>
               </div>
 
-              {/* Subtotal y botón eliminar */}
+              {/* subtotal y botón eliminar */}
               <div style={{ flex: 1, textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '10px' }}>
                 <p style={{ margin: 0, fontWeight: 'bold' }}>${(producto.precio * producto.cantidad).toLocaleString()}</p>
                 <button onClick={() => eliminarProducto(producto.id)} style={{ backgroundColor: 'transparent', color: 'red', border: 'none', cursor: 'pointer', textDecoration: 'underline', fontSize: '0.9rem' }}>
@@ -68,12 +65,12 @@ function Carrito() {
             </div>
           ))}
           
-          {/* Resumen Final */}
+          {/* resumen final */}
           <div style={{ textAlign: 'right', marginTop: '30px', fontSize: '1.5rem', fontWeight: 'bold', borderTop: '2px solid var(--color-primario)', paddingTop: '20px' }}>
             Total a Pagar: ${precioTotal.toLocaleString()}
           </div>
 
-          {/* Botones de acción general */}
+          {/* botones de acción general */}
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '20px', marginTop: '30px' }}>
             <button 
               onClick={vaciarCarrito} 
@@ -98,18 +95,17 @@ function Carrito() {
 function App() {
   return (
     <CartProvider>
-      <BrowserRouter>
-        <Layout>
           <Routes>
+           <Route path="/" element={<Layout />}> 
             <Route path="/" element={<Inicio />} />
             <Route path="/productos" element={<ItemListContainer />} />
+            <Route path="producto/:id" element={<DetalleProducto />} />
             <Route path="/carrito" element={<Carrito />} />
             <Route path="/agregar" element={<FormularioContainer />} />
+          </Route>
           </Routes>
-        </Layout>
-      </BrowserRouter>
-    </CartProvider>
+          </CartProvider>
   );
 }
-
+        
 export default App;

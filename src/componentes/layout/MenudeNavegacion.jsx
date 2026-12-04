@@ -9,7 +9,7 @@ export function MenudeNavegacion() {
   return (
     <nav style={estilos.nav}>
       <ul style={estilos.lista}>
-        <li><Link to="/" style={estilos.link}>QUIENES SOMOS</Link></li>
+        <li><Link to="/" style={estilos.link}>INICIO</Link></li>
         <li><Link to="/productos" style={estilos.link}>TIENDA</Link></li>
         
         {}
@@ -20,6 +20,9 @@ export function MenudeNavegacion() {
         </li>
         
         <li><Link to="/agregar" style={estilos.link}>CARGAR PRODUCTO</Link></li>
+      
+        <li><Link to="/contacto" style={estilos.link}>CONTACTO</Link></li>
+
       </ul>
     </nav>
   );
