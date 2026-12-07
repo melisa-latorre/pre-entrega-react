@@ -25,21 +25,21 @@
     "titulo": "CÓDIGO PENAL DE LA NACIÓN",
     "descripcion": ".",
     "precio": 40000,
-    "imagen": "/procesalpenal.png"
+    "imagen": "/cpn.jpeg"
   },
   {
     "id": 5,
     "titulo": "CÓDIGO PROCESAL PENAL DE LA NACIÓN",
     "descripcion": "Incluye últimas reformas legislativas.",
     "precio":40000,
-    "imagen": "/procesalpenal.png"
+    "imagen": "/cppn.jpeg"
   },
   {
     "id": 6,
     "titulo": "CÓDIGO PROCESAL PENAL DE LA PROV. DE BUENOS AIRES",
     "descripcion": "Edición de estudio, tapa blanda.",
     "precio": 40000,
-    "imagen": "/cccn.png"
+    "imagen": "/cppprov.jpeg"
   },
   {
     "id": 7,

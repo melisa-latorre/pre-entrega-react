@@ -3,15 +3,24 @@
   --color-fondo: #ffffff;
   --color-texto: #333333;
   --color-primario: #000000;
-  --color-acento: #0088cc; /* El toque celeste */
+  --color-acento: #1C3C4A;
   --color-borde: #eaeaea;
+  --color-acento-hover: #275265;
+
+  --fuente-titulos: 'Lora', Georgia, serif;
+  --fuente-cuerpo: 'Inter', system-ui, -apple-system, sans-serif;
+  --bs-body-font-family: var(--fuente-cuerpo);
 }
 
 body {
   margin: 0;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Fuente clásica y seria */
+  font-family: var(--fuente-cuerpo);
   background-color: var(--color-fondo);
   color: var(--color-texto);
+}
+
+h1, h2, h3, .ab-navbar-nombre {
+  font-family: var(--fuente-titulos);
 }
 
 a {

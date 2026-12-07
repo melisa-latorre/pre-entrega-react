@@ -1,61 +1,126 @@
-// src/context/CartContext.jsx
-import { createContext, useState } from "react";
+import { createContext, useState, useContext, useEffect } from 'react';
+import { useAuth } from './AuthContext';
 
 export const CartContext = createContext();
 
+export function useCart() {
+  return useContext(CartContext);
+}
+
 export function CartProvider({ children }) {
-  const [carrito, setCarrito] = useState([]);
+  const { user, loading } = useAuth();
+  const [estadoCarrito, setEstadoCarrito] = useState({ clave: null, items: [] });
+  const [terminoBusqueda, setTerminoBusqueda] = useState('');
 
-
-  const agregarAlCarrito = (producto) => {
-    const existe = carrito.find((item) => item.id === producto.id);
-    if (existe) {
-      setCarrito(
-        carrito.map((item) =>
-          item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item
-        )
-      );
-    } else {
-      setCarrito([...carrito, { ...producto, cantidad: 1 }]);
-    }
-  };
+  const claveActual = loading
+    ? null
+    : user
+      ? `carrito_editorial_${user.uid}`
+      : 'carrito_editorial_invitado';
 
   
+  useEffect(() => {
+    if (!claveActual) return;
+
+    try {
+      const guardado = localStorage.getItem(claveActual);
+      setEstadoCarrito({
+        clave: claveActual,
+        items: guardado ? JSON.parse(guardado) : [],
+      });
+    } catch {
+      setEstadoCarrito({ clave: claveActual, items: [] });
+    }
+  }, [claveActual]);
+
+  
+  useEffect(() => {
+    if (!estadoCarrito.clave) return;
+
+    try {
+      localStorage.setItem(
+        estadoCarrito.clave,
+        JSON.stringify(estadoCarrito.items)
+      );
+    } catch (error) {
+      console.error('Error al guardar el carrito en localStorage:', error);
+    }
+  }, [estadoCarrito]);
+
+  const carrito = estadoCarrito.items;
+
+  const agregarAlCarrito = (producto, cantidad = 1) => {
+    setEstadoCarrito((prev) => {
+      const existe = prev.items.find((item) => item.id === producto.id);
+      let nuevosItems;
+
+      if (existe) {
+        nuevosItems = prev.items
+          .map((item) =>
+            item.id === producto.id
+              ? { ...item, cantidad: (item.cantidad || 1) + cantidad }
+              : item
+          )
+          .filter((item) => item.cantidad > 0);
+      } else {
+        if (cantidad <= 0) return prev;
+        nuevosItems = [...prev.items, { ...producto, cantidad }];
+      }
+
+      return { ...prev, items: nuevosItems };
+    });
+  };
+
   const restarCantidad = (id) => {
-    const existe = carrito.find((item) => item.id === id);
-    if (existe.cantidad === 1) {
-      eliminarProducto(id);
-    } else {
-      setCarrito(
-        carrito.map((item) =>
-          item.id === id ? { ...item, cantidad: item.cantidad - 1 } : item
+    setEstadoCarrito((prev) => ({
+      ...prev,
+      items: prev.items
+        .map((item) =>
+          item.id === id
+            ? { ...item, cantidad: (item.cantidad || 1) - 1 }
+            : item
         )
-      );
-    }
+        .filter((item) => item.cantidad > 0),
+    }));
   };
 
-  
   const eliminarProducto = (id) => {
-    setCarrito(carrito.filter((item) => item.id !== id));
+    setEstadoCarrito((prev) => ({
+      ...prev,
+      items: prev.items.filter((item) => item.id !== id),
+    }));
   };
 
-  
   const vaciarCarrito = () => {
-    setCarrito([]);
+    setEstadoCarrito((prev) => ({ ...prev, items: [] }));
   };
 
-  
-  const cantidadTotal = carrito.reduce((total, item) => total + item.cantidad, 0);
+  const cantidadTotal = carrito.reduce(
+    (acc, item) => acc + (item.cantidad || 1),
+    0
+  );
+
+  const precioTotal = carrito.reduce(
+    (acc, item) => acc + Number(item.precio) * (item.cantidad || 1),
+    0
+  );
 
   return (
-    <CartContext.Provider value={{ 
-      carrito, 
-      agregarAlCarrito, 
-      restarCantidad, 
-      eliminarProducto, 
-      vaciarCarrito, 
-      cantidadTotal 
-    }}>
+    <CartContext.Provider
+      value={{
+        carrito,
+        agregarAlCarrito,
+        restarCantidad,
+        restarDelCarrito: restarCantidad,
+        eliminarProducto,
+        eliminarDelCarrito: eliminarProducto,
+        vaciarCarrito,
+        cantidadTotal,
+        precioTotal,
+        terminoBusqueda,
+        setTerminoBusqueda,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );

@@ -1,16 +1,11 @@
-import { Link } from 'react-router-dom';
+import './Header.css';
 
 export function Header() {
   return (
-    <header style={estilos.header}>
-      <Link to="/" style={{ textDecoration: 'none' }}>
-        <h1 style={estilos.titulo}>⚖️ Ediciones Jurídicas</h1>
-      </Link>
+    <header className="header-barra-superior">
+      <p className="header-texto">
+        TODOS LOS MEDIOS DE PAGO | ENVÍO GRATIS A TODO EL PAÍS EN COMPRAS MAYORES A $50.000 | HASTA 6 CUOTAS SIN INTERÉS
+      </p>
     </header>
   );
 }
-
-const estilos = {
-  header: { padding: '20px', textAlign: 'center', backgroundColor: 'var(--color-fondo)' },
-  titulo: { margin: 0, color: 'var(--color-primario)', fontSize: '2rem' }
-};

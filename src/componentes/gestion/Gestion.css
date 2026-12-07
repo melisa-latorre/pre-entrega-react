@@ -1,0 +1,149 @@
+.gestion-contenedor {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+}
+
+.gestion-titulo {
+  color: var(--color-primario);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.85rem;
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--color-acento);
+}
+
+.gestion-subtitulo {
+  color: var(--color-primario);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1rem 0;
+}
+
+.gestion-estado {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+  color: #555555;
+}
+
+.gestion-estado-error {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* Modal de confirmación */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+  animation: modal-aparecer 0.18s ease-out;
+}
+
+.modal-caja {
+  background-color: var(--color-fondo, #ffffff);
+  border: 1px solid var(--color-borde, #dddddd);
+  border-top: 4px solid #c0392b;
+  border-radius: 10px;
+  max-width: 440px;
+  width: 100%;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modal-titulo {
+  margin: 0 0 0.75rem 0;
+  color: var(--color-primario);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+}
+
+.modal-mensaje {
+  margin: 0 0 1.5rem 0;
+  color: #444444;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.modal-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.modal-btn-cancelar,
+.modal-btn-confirmar {
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-btn-cancelar {
+  background-color: #ffffff;
+  color: var(--color-texto);
+  border: 1px solid #bbbbbb;
+}
+
+.modal-btn-cancelar:hover:not(:disabled) {
+  background-color: #f4f4f4;
+  border-color: #888888;
+}
+
+.modal-btn-confirmar {
+  background-color: #c0392b;
+  color: #ffffff;
+  border: none;
+}
+
+.modal-btn-confirmar:hover:not(:disabled) {
+  background-color: #a93226;
+}
+
+.modal-btn-cancelar:disabled,
+.modal-btn-confirmar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@keyframes modal-aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .gestion-contenedor {
+    margin: 1.5rem auto;
+    padding: 0 0.85rem;
+  }
+
+  .gestion-titulo {
+    font-size: 1.5rem;
+  }
+
+  .gestion-subtitulo {
+    font-size: 1.2rem;
+    margin: 2rem 0 0.85rem 0;
+  }
+
+  .modal-acciones {
+    flex-direction: column-reverse;
+  }
+
+  .modal-btn-cancelar,
+  .modal-btn-confirmar {
+    width: 100%;
+    text-align: center;
+  }
+}
