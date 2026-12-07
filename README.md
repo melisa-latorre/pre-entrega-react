@@ -1,4 +1,4 @@
-# Editorial Ab Initio — E-Commerce de Libros Jurídicos
+# Editorial Ab Initio — E-Commerce de libros jurídicos
 
 Aplicación web de e-comercio electrónico desarrollada con **React** y **Firebase**, orientada a la venta de códigos comentados, constituciones, doctrina y jurisprudencia para estudiantes y profesionales del derecho.
 
