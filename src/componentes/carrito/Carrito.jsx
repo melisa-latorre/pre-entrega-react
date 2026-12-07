@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-import { validarCupon } from '../../services/CuponesService';
+import { validarCupon } from '../../services/cuponesService';
 import './Carrito.css';
 
 export function Carrito() {
