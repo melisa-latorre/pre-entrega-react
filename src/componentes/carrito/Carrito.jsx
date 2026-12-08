@@ -147,7 +147,7 @@ export function Carrito() {
             <form onSubmit={manejarAplicarCupon} className="carrito-cupon-form">
               <input
                 type="text"
-                placeholder="Código de cupón (ej: ABINITIO15)"
+                placeholder="Código de cupón (ej: FELIZNAVIDAD)"
                 value={codigoCupon}
                 onChange={(e) => setCodigoCupon(e.target.value)}
                 className="carrito-cupon-input"
