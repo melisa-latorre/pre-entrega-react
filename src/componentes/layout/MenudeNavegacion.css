@@ -1,6 +1,6 @@
 .ab-navbar {
   background-color: var(--color-fondo, #ffffff);
-  border-bottom: 3px solid var(--color-acento);
+  border-bottom: 0.5px solid var(--color-acento);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
   padding: 0.75rem 0 0.45rem 0;
   z-index: 1030;
@@ -13,7 +13,7 @@
   gap: 0.55rem;
 }
 
-/* Fila superior */
+
 .ab-navbar-superior {
   display: flex;
   align-items: center;
@@ -22,7 +22,6 @@
   width: 100%;
 }
 
-/* Marca y logo más grandes */
 .ab-navbar-marca {
   display: flex;
   align-items: center;
@@ -52,7 +51,7 @@
   color: var(--color-acento);
 }
 
-/* Barra larga de búsqueda en el centro */
+
 .ab-navbar-buscador {
   display: flex;
   align-items: center;
@@ -115,7 +114,6 @@
   border-color: var(--color-acento);
 }
 
-/* Acciones derecha: Ingresar + Solo Carrito */
 .ab-navbar-acciones {
   display: flex;
   align-items: center;
@@ -183,7 +181,6 @@
   color: #ffffff;
 }
 
-/* Solo ícono de carrito con globito contador */
 .ab-nav-carrito {
   position: relative;
   display: inline-flex;
@@ -219,11 +216,9 @@
   line-height: 1;
 }
 
-/* Fila inferior de navegación */
 .ab-navbar-inferior {
   width: 100%;
-  border-top: 1px solid #ececec;
-  padding-top: 0.35rem;
+  padding-top: 0;
 }
 
 .ab-navbar-links {
@@ -288,7 +283,7 @@
   color: #ffffff !important;
 }
 
-/* Adaptación tablet y celular */
+
 @media (max-width: 991px) {
   .ab-navbar-superior {
     flex-wrap: wrap;

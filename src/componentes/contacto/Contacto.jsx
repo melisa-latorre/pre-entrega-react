@@ -28,7 +28,8 @@ export function Contacto() {
   return (
     <section className="contacto-contenedor">
       <h2 className="contacto-titulo">
-        DEJANOS TU MENSAJE, NOS CONTACTAREMOS A LA BREVEDAD
+        Dejanos tu mensaje, <br />
+        Nos contactaremos a la brevedad.
       </h2>
 
       {enviado ? (
@@ -51,7 +52,7 @@ export function Contacto() {
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            placeholder="Nombre"
+            placeholder="NOMBRE"
             required
             className="contacto-cajon"
           />
@@ -60,7 +61,7 @@ export function Contacto() {
             type="text"
             value={apellido}
             onChange={(e) => setApellido(e.target.value)}
-            placeholder="Apellido"
+            placeholder="APELLIDO"
             required
             className="contacto-cajon"
           />
@@ -69,7 +70,7 @@ export function Contacto() {
             type="text"
             value={provincia}
             onChange={(e) => setProvincia(e.target.value)}
-            placeholder="Provincia"
+            placeholder="PROVINCIA"
             required
             className="contacto-cajon"
           />
@@ -78,7 +79,7 @@ export function Contacto() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Mail"
+            placeholder="MAIL"
             required
             className="contacto-cajon"
           />
@@ -87,7 +88,7 @@ export function Contacto() {
             rows="5"
             value={mensaje}
             onChange={(e) => setMensaje(e.target.value)}
-            placeholder="Escribí tu mensaje"
+            placeholder="ESCRIBÍ TU MENSAJE"
             required
             className="contacto-textarea"
           />

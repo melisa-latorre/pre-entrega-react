@@ -48,16 +48,16 @@ const BotonAgregar = styled.button`
   box-sizing: border-box;
   color: #ffffff;
   background-color: ${({ $agregado }) =>
-    $agregado ? '#2e7d32' : 'var(--color-primario)'};
+    $agregado ? '#275265' : 'var(--color-primario)'};
   border: 1px solid
-    ${({ $agregado }) => ($agregado ? '#2e7d32' : 'var(--color-primario)')};
+    ${({ $agregado }) => ($agregado ? '#275265' : 'var(--color-primario)')};
   transition: background-color 0.25s ease, border-color 0.25s ease;
 
   &:hover:not(:disabled) {
     background-color: ${({ $agregado }) =>
-      $agregado ? '#2e7d32' : 'var(--color-acento)'};
+      $agregado ? '#275265' : 'var(--color-acento)'};
     border-color: ${({ $agregado }) =>
-      $agregado ? '#2e7d32' : 'var(--color-acento)'};
+      $agregado ? '##275265' : 'var(--color-acento)'};
   }
 
   &:disabled {

@@ -20,7 +20,7 @@
   font-weight: normal;
 }
 
-/* Estado carrito vacío */
+
 .carrito-vacio {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -43,7 +43,7 @@
   color: #ffffff;
   padding: 12px 28px;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 50px;
   font-weight: bold;
   font-size: 0.92rem;
   transition: background-color 0.25s ease, transform 0.15s ease;
@@ -55,7 +55,7 @@
   transform: translateY(-1px);
 }
 
-/* Listado de productos */
+
 .carrito-lista {
   background-color: var(--color-fondo);
   border: 1px solid var(--color-borde);
@@ -168,7 +168,7 @@
   color: #922b21;
 }
 
-/* Bloque de cupón */
+
 .carrito-cupon-caja {
   margin-top: 1.5rem;
   padding: 1.15rem 1.25rem;
@@ -204,7 +204,7 @@
   color: #ffffff;
   border: none;
   padding: 0.68rem 1.25rem;
-  border-radius: 6px;
+  border-radius: 50px;
   cursor: pointer;
   font-weight: bold;
   font-size: 0.9rem;
@@ -252,7 +252,6 @@
   color: #922b21;
 }
 
-/* Resumen de totales */
 .carrito-resumen {
   text-align: right;
   margin-top: 1.75rem;
@@ -281,7 +280,6 @@
   margin-top: 0.25rem;
 }
 
-/* Botones finales */
 .carrito-acciones {
   display: flex;
   justify-content: flex-end;
@@ -290,11 +288,11 @@
 }
 
 .carrito-btn-vaciar {
-  background-color: #ffffff;
-  color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: #ffffff;
   border: 1px solid var(--color-primario);
   padding: 0.75rem 1.4rem;
-  border-radius: 6px;
+  border-radius: 50px;
   cursor: pointer;
   font-weight: bold;
   font-size: 0.92rem;
@@ -302,7 +300,7 @@
 }
 
 .carrito-btn-vaciar:hover {
-  background-color: #f4f4f4;
+  background-color: var(--color-acento);
 }
 
 .carrito-btn-finalizar {
@@ -310,7 +308,7 @@
   color: #ffffff;
   border: none;
   padding: 0.75rem 1.6rem;
-  border-radius: 6px;
+  border-radius: 50px;
   cursor: pointer;
   font-weight: bold;
   font-size: 0.92rem;

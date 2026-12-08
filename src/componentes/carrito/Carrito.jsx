@@ -85,7 +85,7 @@ export function Carrito() {
       {carrito.length === 0 ? (
         <div className="carrito-vacio">
           <p className="carrito-vacio-texto">
-            Aún no agregaste ningún código a tu carrito.
+            Aún no agregaste ningún producto a tu carrito.
           </p>
           <Link to="/productos" className="carrito-btn-comprar">
             COMPRAR
@@ -157,7 +157,7 @@ export function Carrito() {
                 disabled={validando}
                 className="carrito-cupon-btn"
               >
-                {validando ? 'Verificando...' : 'Aplicar cupón'}
+                {validando ? 'Verificando...' : 'APLICAR CUPÓN'}
               </button>
             </form>
 
@@ -192,17 +192,17 @@ export function Carrito() {
             )}
 
             <div className="carrito-total">
-              Total a Pagar: ${totalFinal.toLocaleString()}
+              Total: ${totalFinal.toLocaleString()}
             </div>
           </div>
 
           <div className="carrito-acciones">
             <button onClick={manejarVaciar} className="carrito-btn-vaciar">
-              Vaciar Carrito
+              VACIAR CARRITO
             </button>
 
             <button onClick={finalizarCompra} className="carrito-btn-finalizar">
-              Finalizar Compra
+              FINALIZAR COMPRA
             </button>
           </div>
         </div>

@@ -32,9 +32,13 @@ export function Nosotros() {
   return (
     <div className="nosotros-contenedor">
       <section className="nosotros-presentacion">
-        <h1 className="nosotros-titulo">Sobre Editorial Ab Initio</h1>
+        <h1 className="nosotros-titulo">¿Quiénes somos?</h1>
+        <p className="nosotros-parrafo">
+          Somos una editorial jurídica creada en el año 2016, formada por profesionales de la edición y del derecho. 
+        </p>
         <p className="nosotros-parrafo">
           Nacimos con el propósito de acercar bibliografía jurídica rigurosa, actualizada y accesible a estudiantes de grado, posgrado y profesionales del derecho en todo el país.
+          Descubrí nuestro catálogo de códigos, constituciones, doctrina y jurisprudencia.
         </p>
         <p className="nosotros-parrafo">
           Cada edición es revisada bajo estrictos criterios doctrinarios y normativos para acompañar el estudio universitario y el ejercicio cotidiano de la profesión.
@@ -42,7 +46,7 @@ export function Nosotros() {
       </section>
 
       <section className="nosotros-equipo">
-        <h2 className="nosotros-subtitulo">Las personas detrás de Editorial Ab Initio</h2>
+        <h2 className="nosotros-subtitulo">NUESTRO EQUIPO</h2>
 
         {cargando && <Spinner mensaje="Cargando integrantes..." />}
         {error && (
@@ -59,18 +63,23 @@ export function Nosotros() {
                 persona.resumen ||
                 '';
 
-              const iniciales = persona.nombre
-                ? persona.nombre
-                    .split(' ')
-                    .filter((p) => p.length > 3)
-                    .slice(0, 2)
-                    .map((p) => p[0])
-                    .join('')
-                : 'AI';
-
               return (
                 <article key={persona.id} className="nosotros-tarjeta">
-                  <div className="nosotros-avatar">{iniciales}</div>
+                  <div className="nosotros-avatar" aria-hidden="true">
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </div>
                   <h3 className="nosotros-nombre">{persona.nombre}</h3>
                   <span className="nosotros-rol">{persona.rol}</span>
                   {descripcion && (

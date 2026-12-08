@@ -5,14 +5,13 @@ export function PieDePagina() {
     <footer className="footer">
       <div className="footer-contenido">
         <div className="footer-columna">
-          <span className="footer-marca">editorial Ab Initio</span>
-          <p className="footer-descripcion">
-            Bibliografía jurídica actualizada para estudiantes de grado, posgrado y profesionales del derecho.
-          </p>
+          <span className="footer-subtitulo">Ab Initio</span>
+          <p className="footer-texto"> Ante reclamos o consultas, contactarse a través de nuestras redes sociales o vía correo electrónico.</p>
+          <p className="footer-texto">Defensa de los consumidores, Disposición 954/2025 - BOTÓN DE ARREPENTIMIENTO.</p>
         </div>
 
         <div className="footer-columna">
-          <h4 className="footer-subtitulo">Nuestras redes</h4>
+          <h4 className="footer-subtitulo">Seguinos</h4>
           <ul className="footer-lista">
             <li>
               <a
@@ -21,7 +20,7 @@ export function PieDePagina() {
                 rel="noopener noreferrer"
                 className="footer-enlace"
               >
-                Instagram
+                INSTAGRAM
               </a>
             </li>
             <li>
@@ -31,7 +30,7 @@ export function PieDePagina() {
                 rel="noopener noreferrer"
                 className="footer-enlace"
               >
-                LinkedIn
+                LINKEDIN
               </a>
             </li>
             <li>
@@ -41,7 +40,7 @@ export function PieDePagina() {
                 rel="noopener noreferrer"
                 className="footer-enlace"
               >
-                Facebook
+                FACEBOOK
               </a>
             </li>
           </ul>
@@ -57,7 +56,7 @@ export function PieDePagina() {
 
       <div className="footer-copyright">
         <p>
-          &copy; {new Date().getFullYear()} Editorial Ab Initio. Todos los derechos reservados.
+          &copy; {new Date().getFullYear()} Proyecto final del curso React JS - Talento Tech. Todos los derechos reservados.
         </p>
       </div>
     </footer>
